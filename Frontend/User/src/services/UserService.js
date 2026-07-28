@@ -1,16 +1,26 @@
-import axios from "axios";
-
-const API = "http://localhost:8080/api/users";
+import API from "../config/axiosConfig";
 
 export const registerUser = (user) => {
-  return axios.post(`${API}/register`, user);
+  return API.post("/register", user);
 };
 
 export const loginUser = (email, password) => {
-  return axios.post(
-    `${API}/login?email=${email}&password=${password}`
-  );
+  return API.post("/login", {
+    email,
+    password
+  });
 };
-export const getProfile = (email) => {
-    return axios.get(`${API}/profile?email=${email}`);
+
+export const getProfile = () => {
+  return API.get("/profile");
+};
+
+// Update Profile
+export const updateProfile = (profileData) => {
+  return API.put("/profile", profileData);
+};
+
+// Change Password
+export const changePassword = (passwordData) => {
+  return API.put("/profile/password", passwordData);
 };

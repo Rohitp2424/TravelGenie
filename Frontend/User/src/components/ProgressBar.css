@@ -1,78 +1,220 @@
+/* ==========================================
+   Progress Bar
+========================================== */
+
 .progress-bar{
+
+    width:100%;
     display:flex;
     justify-content:center;
-    align-items:center;
-    margin:30px 0 40px;
-    flex-wrap:wrap;
+    align-items:flex-start;
+    gap:0;
+    margin:20px auto 50px;
+    padding:20px 20px 70px;
+    overflow:visible;
+
 }
 
+/* ==========================================
+   Step
+========================================== */
+
 .progress-item{
+
     display:flex;
     align-items:center;
     position:relative;
+
 }
 
+/* ==========================================
+   Circle
+========================================== */
+
 .progress-circle{
-    width:42px;
-    height:42px;
+
+    width:52px;
+    height:52px;
     border-radius:50%;
-    background:#D9D9D9;
-    color:#fff;
+    background:#e5e7eb;
+    color:#6b7280;
     display:flex;
     justify-content:center;
     align-items:center;
-    font-size:16px;
-    font-weight:600;
+    font-size:18px;
+    font-weight:700;
+    border:3px solid #d1d5db;
+    transition:all .35s ease;
     z-index:2;
-    transition:.3s;
+
 }
+
+/* Current Step */
 
 .progress-circle.active{
-    background:#7C3AED;
+
+    background:#2563eb;
+    border-color:#2563eb;
+    color:#fff;
+    box-shadow:0 8px 20px rgba(37,99,235,.35);
+    transform:scale(1.08);
+
 }
+
+/* Completed Step */
 
 .progress-circle.completed{
-    background:#7C3AED;
+
+    background:#10b981;
+    border-color:#10b981;
+    color:#fff;
+    box-shadow:0 8px 20px rgba(16,185,129,.30);
+
 }
+
+/* ==========================================
+   Label
+========================================== */
 
 .progress-item span{
+
     position:absolute;
-    top:52px;
+    top:65px;
     left:50%;
     transform:translateX(-50%);
-    width:90px;
+
+    width:110px;
+
     text-align:center;
+
     font-size:14px;
-    color:#555;
+
+    font-weight:600;
+
+    color:#4b5563;
+
+    z-index:5;
+
 }
+/* ==========================================
+   Connector Line
+========================================== */
 
 .progress-line{
-    width:70px;
-    height:4px;
-    background:#D9D9D9;
-    margin:0 10px;
-    border-radius:10px;
+
+    width:90px;
+    height:5px;
+    margin:0 8px;
+    border-radius:30px;
+    background:#d1d5db;
+    transition:.35s;
+
 }
 
+/* Completed Connector */
+
 .line-completed{
-    background:#7C3AED;
+
+    background:#10b981;
+
 }
+
+/* ==========================================
+   Hover Effect
+========================================== */
+
+.progress-item:hover .progress-circle{
+
+    transform:scale(1.08);
+
+}
+
+/* ==========================================
+   Tablet
+========================================== */
+
+@media(max-width:992px){
+
+    .progress-circle{
+
+        width:46px;
+        height:46px;
+        font-size:16px;
+
+    }
+
+    .progress-line{
+
+        width:60px;
+
+    }
+
+    .progress-item span{
+
+        width:90px;
+        font-size:13px;
+
+    }
+
+}
+
+/* ==========================================
+   Mobile
+========================================== */
 
 @media(max-width:768px){
 
     .progress-bar{
-        gap:15px;
+
+        flex-wrap:wrap;
+        justify-content:flex-start;
+        gap:18px;
+        padding:10px;
+
     }
 
     .progress-line{
+
         display:none;
+
+    }
+
+    .progress-item{
+
+        width:100%;
+
     }
 
     .progress-item span{
+
         position:static;
         transform:none;
-        margin-left:8px;
+        margin-left:15px;
         width:auto;
+        font-size:15px;
+
+    }
+
+}
+
+/* ==========================================
+   Small Mobile
+========================================== */
+
+@media(max-width:480px){
+
+    .progress-circle{
+
+        width:42px;
+        height:42px;
+        font-size:15px;
+
+    }
+
+    .progress-item span{
+
+        font-size:14px;
+
     }
 
 }

@@ -1,0 +1,197 @@
+/* ==========================================
+   Expense Form Card
+========================================== */
+
+.expense-form-card{
+
+    background:#fff;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    margin-bottom:30px;
+
+}
+
+.expense-form-card h2{
+
+    color:#222;
+    margin-bottom:25px;
+
+}
+
+/* ==========================================
+   Form Layout
+========================================== */
+
+.expense-form{
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+
+}
+
+/* ==========================================
+   Full Width Fields
+========================================== */
+
+.form-group.full-width{
+
+    grid-column:1 / -1;
+
+}
+
+/* ==========================================
+   Form Group
+========================================== */
+
+.form-group{
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+.form-group label{
+
+    margin-bottom:8px;
+    font-size:14px;
+    font-weight:600;
+    color:#555;
+
+}
+
+/* ==========================================
+   Inputs
+========================================== */
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+
+    width:100%;
+    padding:14px 15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:15px;
+    outline:none;
+    transition:.3s;
+    background:#fff;
+
+}
+
+.form-group textarea{
+
+    resize:vertical;
+    min-height:90px;
+
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+
+    border-color:#7C3AED;
+    box-shadow:0 0 0 4px rgba(124,58,237,.12);
+
+}
+
+/* ==========================================
+   Buttons
+========================================== */
+
+.expense-button-group{
+
+    grid-column:1 / -1;
+
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+
+    margin-top:10px;
+
+}
+
+/* Save */
+
+.expense-save-btn{
+
+    background:#7C3AED;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:14px 26px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+.expense-save-btn:hover{
+
+    background:#6D28D9;
+    transform:translateY(-2px);
+
+}
+
+/* Cancel */
+
+.expense-cancel-btn{
+
+    background:#ECECEC;
+    color:#444;
+    border:none;
+    border-radius:10px;
+    padding:14px 26px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+.expense-cancel-btn:hover{
+
+    background:#DDDDDD;
+
+}
+
+/* ==========================================
+   Placeholder Styling
+========================================== */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder{
+
+    color:#9CA3AF;
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:900px){
+
+    .expense-form{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .expense-button-group{
+
+        justify-content:stretch;
+        flex-direction:column;
+
+    }
+
+    .expense-save-btn,
+    .expense-cancel-btn{
+
+        width:100%;
+
+    }
+
+}

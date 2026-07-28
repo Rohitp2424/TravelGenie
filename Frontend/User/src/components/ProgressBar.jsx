@@ -3,12 +3,13 @@ import "./ProgressBar.css";
 export default function ProgressBar({ currentStep }) {
 
     const steps = [
-        "Details",
-        "Itinerary",
+        "Trip",
+        "Members",
         "Flights",
         "Hotels",
-        "Review",
-        "Confirmation"
+        "Budget",
+        "Expenses",
+        "Itinerary"
     ];
 
     return (
@@ -17,7 +18,10 @@ export default function ProgressBar({ currentStep }) {
 
             {steps.map((step, index) => (
 
-                <div className="progress-item" key={index}>
+                <div
+                    className="progress-item"
+                    key={index}
+                >
 
                     <div
                         className={`progress-circle
@@ -30,10 +34,15 @@ export default function ProgressBar({ currentStep }) {
                     <span>{step}</span>
 
                     {index !== steps.length - 1 && (
+
                         <div
                             className={`progress-line
-                            ${currentStep > index + 1 ? "line-completed" : ""}`}
-                        ></div>
+                            ${currentStep > index + 1
+                                ? "line-completed"
+                                : ""
+                            }`}
+                        />
+
                     )}
 
                 </div>

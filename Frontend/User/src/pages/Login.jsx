@@ -26,49 +26,85 @@ export default function Login() {
     password: ""
   });
 
+
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
 
+  setFormData({
+    ...formData,
+    [e.target.name]: e.target.value
+  });
+
+};
   const handleLogin = async (e) => {
-    e.preventDefault();
 
-    try {
+  e.preventDefault();
 
-      const response = await loginUser(
-        formData.email,
-        formData.password
-      );
+  try {
 
-      alert("Login Successful!");
+    const response = await loginUser(
+      formData.email,
+      formData.password
+    );
 
-      console.log(response.data);
+    console.log("Complete Axios Response:", response);
+    console.log("Login Response:", response.data);
 
-      // Store logged in user
-      localStorage.setItem(
-    "user",
-    JSON.stringify(response.data)
-);
+    console.log("Access Token:", response.data.accessToken);
+    console.log("Token Type:", response.data.tokenType);
+    console.log("Expires In:", response.data.expiresIn);
 
-localStorage.setItem(
-    "email",
-    response.data.email
-);
+    // Store JWT
+    localStorage.setItem(
+      "token",
+      response.data.accessToken
+    );
 
-// Redirect
-navigate("/dashboard");
+    localStorage.setItem(
+      "tokenType",
+      response.data.tokenType
+    );
 
-    } catch (error) {
+    localStorage.setItem(
+      "email",
+      formData.email
+    );
 
-      console.log(error);
+    alert("Login Successful!");
 
-      alert("Invalid Email or Password");
+    navigate("/dashboard");
+
+  } catch (error) {
+
+    console.error("Login Error:", error);
+
+    if (error.response) {
+
+      console.log("Status:", error.response.status);
+      console.log("Backend Response:", error.response.data);
+
+      if (error.response.data?.errors?.length > 0) {
+
+        alert(error.response.data.errors[0].errorMessage);
+
+      } else if (typeof error.response.data === "string") {
+
+        alert(error.response.data);
+
+      } else {
+
+        alert("Invalid Email or Password");
+
+      }
+
+    } else {
+
+      alert("Unable to connect to server.");
 
     }
-  };
+
+  }
+
+};
 
   return (
 

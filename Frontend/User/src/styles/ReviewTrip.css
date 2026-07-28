@@ -1,0 +1,413 @@
+/* =========================
+   Review Trip Page
+========================= */
+
+.review-container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.review-header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.review-header h1{
+    font-size:42px;
+    font-weight:700;
+    color:#1d1d1f;
+    margin-bottom:10px;
+}
+
+.review-header p{
+    font-size:17px;
+    color:#666;
+}
+
+/* =========================
+   Cards
+========================= */
+
+.review-card{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:28px;
+
+    margin-bottom:25px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.review-card:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+}
+
+.review-card h2{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-size:24px;
+
+    margin-bottom:25px;
+
+    color:#2563eb;
+
+}
+
+/* =========================
+   Trip Grid
+========================= */
+
+.review-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+}
+
+.review-grid div{
+
+    background:#f8fafc;
+
+    border-radius:14px;
+
+    padding:18px;
+
+}
+
+.review-grid label{
+
+    display:block;
+
+    font-size:13px;
+
+    color:#888;
+
+    margin-bottom:8px;
+
+}
+
+.review-grid span{
+
+    font-size:17px;
+
+    font-weight:600;
+
+    color:#222;
+
+}
+
+/* =========================
+   Members
+========================= */
+
+.review-list{
+
+    list-style:none;
+
+    padding:0;
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+
+}
+
+.review-list li{
+
+    background:#eef4ff;
+
+    color:#2563eb;
+
+    padding:10px 18px;
+
+    border-radius:30px;
+
+    font-weight:600;
+
+}
+
+/* =========================
+   Flight / Hotel Cards
+========================= */
+
+.review-item{
+
+    background:#f9fafb;
+
+    border-left:5px solid #2563eb;
+
+    padding:18px;
+
+    border-radius:14px;
+
+    margin-bottom:15px;
+
+}
+
+.review-item strong{
+
+    display:block;
+
+    font-size:18px;
+
+    margin-bottom:8px;
+
+}
+
+.review-item p{
+
+    color:#555;
+
+    margin-bottom:5px;
+
+}
+
+.review-item small{
+
+    color:#888;
+
+}
+
+/* =========================
+   Budget
+========================= */
+
+.review-budget{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+}
+
+.review-budget div{
+
+    background:#f4f8ff;
+
+    border-radius:16px;
+
+    text-align:center;
+
+    padding:30px;
+
+}
+
+.review-budget label{
+
+    color:#777;
+
+    font-size:14px;
+
+}
+
+.review-budget h3{
+
+    margin-top:12px;
+
+    color:#2563eb;
+
+    font-size:30px;
+
+}
+
+/* =========================
+   Expenses
+========================= */
+
+.expense-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 0;
+
+    border-bottom:1px solid #eee;
+
+}
+
+.expense-row:last-child{
+
+    border-bottom:none;
+
+}
+
+.expense-row span{
+
+    font-size:17px;
+
+}
+
+.expense-row strong{
+
+    color:#2563eb;
+
+}
+
+/* =========================
+   Itinerary
+========================= */
+
+.itinerary-list{
+
+    padding-left:22px;
+
+}
+
+.itinerary-list li{
+
+    margin-bottom:15px;
+
+    font-size:17px;
+
+    line-height:1.7;
+
+}
+
+/* =========================
+   Buttons
+========================= */
+
+.review-buttons{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:40px;
+
+}
+
+.primary-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:16px 34px;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.primary-btn:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+
+}
+
+.secondary-btn{
+
+    background:white;
+
+    border:2px solid #2563eb;
+
+    color:#2563eb;
+
+    padding:16px 34px;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.secondary-btn:hover{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media(max-width:768px){
+
+.review-header h1{
+
+    font-size:32px;
+
+}
+
+.review-buttons{
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.primary-btn,
+.secondary-btn{
+
+    width:100%;
+
+}
+
+.review-card{
+
+    padding:22px;
+
+}
+
+.review-budget{
+
+    grid-template-columns:1fr;
+
+}
+
+.review-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+}

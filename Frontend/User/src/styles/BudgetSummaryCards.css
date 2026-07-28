@@ -1,0 +1,119 @@
+/* ===================================
+   Budget Summary Cards
+=================================== */
+
+.budget-summary-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:22px;
+
+    margin:35px 0;
+
+}
+
+.budget-summary-card{
+
+    background:#ffffff;
+
+    border-radius:20px;
+
+    padding:24px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+    border:1px solid #ECECEC;
+
+}
+
+.budget-summary-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 35px rgba(124,58,237,.12);
+
+}
+
+.card-icon{
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+}
+
+.budget-icon{
+
+    background:#EEF6FF;
+
+}
+
+.spent-icon{
+
+    background:#FFF4E5;
+
+}
+
+.remaining-icon{
+
+    background:#ECFDF3;
+
+}
+
+.expense-icon{
+
+    background:#F3E8FF;
+
+}
+
+.budget-summary-card h4{
+
+    color:#777;
+
+    font-size:14px;
+
+    margin-bottom:8px;
+
+    font-weight:500;
+
+}
+
+.budget-summary-card h2{
+
+    color:#222;
+
+    font-size:28px;
+
+    font-weight:700;
+
+}
+
+@media(max-width:768px){
+
+    .budget-summary-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}

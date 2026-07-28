@@ -1,0 +1,281 @@
+/* ================================
+   Budget Form
+================================ */
+
+.budget-form-card{
+
+    background:#fff;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    margin-bottom:30px;
+
+}
+
+.budget-form-card h2{
+
+    margin-bottom:25px;
+
+    color:#222;
+
+}
+
+.budget-form{
+
+    display:grid;
+
+    grid-template-columns:1fr 220px 180px;
+
+    gap:20px;
+
+    align-items:end;
+
+}
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.form-group label{
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+    color:#555;
+
+}
+
+.form-group input,
+
+.form-group select{
+
+    padding:14px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    outline:none;
+
+    font-size:15px;
+
+}
+
+.form-group input:focus,
+
+.form-group select:focus{
+
+    border-color:#7C3AED;
+
+}
+
+.budget-save-btn{
+
+    height:48px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#7C3AED;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.budget-save-btn:hover{
+
+    background:#6D28D9;
+
+}
+
+@media(max-width:900px){
+
+    .budget-form{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+.budget-button-group{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:20px;
+
+}
+/* ======================================
+   Budget Action Buttons
+====================================== */
+
+.budget-action-buttons{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-top:28px;
+
+}
+
+/* ======================================
+   Update Icon Button
+====================================== */
+.budget-save-btn{
+
+    width:55px;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:12px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#7C3AED;
+
+    color:#fff;
+
+    cursor:pointer;
+
+    font-size:22px;
+
+    transition:.3s;
+
+    box-shadow:0 6px 18px rgba(124,58,237,.25);
+
+}
+
+.budget-save-btn:hover{
+
+    background:#6D28D9;
+
+    transform:translateY(-3px);
+
+}
+/* ======================================
+   Delete Icon Button
+====================================== */
+
+.budget-delete-btn{
+
+    width:55px;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:12px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#EF4444;
+
+    color:#fff;
+
+    cursor:pointer;
+
+    font-size:22px;
+
+    transition:all .3s ease;
+
+    box-shadow:0 6px 18px rgba(239,68,68,.25);
+
+}
+
+.budget-delete-btn:hover{
+
+    background:#DC2626;
+
+    transform:translateY(-3px);
+
+}
+
+/* ======================================
+   Responsive
+====================================== */
+
+@media(max-width:768px){
+
+    .budget-action-buttons{
+
+        justify-content:flex-start;
+
+        margin-top:20px;
+
+    }
+
+    .budget-save-btn,
+    .budget-delete-btn{
+
+        width:50px;
+
+        height:50px;
+
+        font-size:20px;
+
+    }
+
+}
+.budget-create-btn{
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#7C3AED;
+
+    color:#fff;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.budget-create-btn:hover{
+
+    background:#6730D8;
+
+    transform:translateY(-2px);
+
+}

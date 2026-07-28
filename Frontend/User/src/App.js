@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -7,6 +8,7 @@ import Dashboard from "./pages/Dashboard";
 import Destinations from "./pages/Destinations";
 import DestinationDetails from "./pages/DestinationDetails";
 import PlanTrip from "./pages/PlanTrip";
+import Trips from "./pages/Trips";
 import Itinerary from "./pages/Itinerary";
 import Flights from "./pages/Flights";
 import Hotels from "./pages/Hotels";
@@ -21,7 +23,11 @@ import Recommendations from "./pages/Recommendations";
 import Notifications from "./pages/Notifications";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
-
+import TripDashboard from "./pages/TripDashboard";
+import TripDetails from "./pages/TripDetails";
+import TripMembers from "./pages/TripMembers";
+import BudgetDashboard from "./pages/BudgetDashboard";
+import BookHotel from "./pages/BookHotel";
 
 function App() {
   return (
@@ -34,15 +40,28 @@ function App() {
         <Route path="/destinations" element={<Destinations />} />
         <Route path="/destination/:id" element={<DestinationDetails />}/>
         <Route path="/plan-trip" element={<PlanTrip />} />
-        <Route path="/itinerary" element={<Itinerary />} />
+        <Route path="/trips" element={<Trips />}/>
+        <Route path="/trip-dashboard" element={<TripDashboard />} />
+        <Route path="/budget/:tripId" element={<BudgetDashboard />}/>
+        <Route path="/trip/:id" element={<TripDetails />} />
+        <Route path="/plan-trip/:tripId" element={<PlanTrip />} />
+        <Route path="/itinerary/:tripId" element={<Itinerary />}/>
+        <Route path="/trip-members/:tripId" element={<TripMembers />}/>
         <Route path="/flights" element={<Flights />} />
+        <Route path="/flights/:tripId" element={<Flights />} />
         <Route path="/hotels" element={<Hotels />} />
+        <Route path="/hotels/:tripId" element={<Hotels />} />
+        <Route path="/book-hotel" element={<BookHotel />}/>
+        <Route path="/budget/:tripId" element={<BudgetDashboard />}/>
+        
+        <Route path="/expenses/:tripId" element={<BudgetDashboard />}/>
         <Route path="/review-booking" element={<ReviewBooking />}/>
         <Route path="/booking-success"element={<BookingSuccess />}/>
         <Route path="/my-bookings" element={<MyBookings />} />
-        <Route path="/bookings" element={<Bookings />} />
+        
+        <Route path="/bookings/:tripId" element={<Bookings />}/>
         <Route path="/wishlist" element={<Wishlist />} />
-        <Route path="/budget" element={<Budget />} />
+       
         <Route path="/budget-tracker" element={<BudgetTracker />} />
         <Route path="/recommendations" element={<Recommendations />} />
         <Route path="/notifications" element={<Notifications />} />

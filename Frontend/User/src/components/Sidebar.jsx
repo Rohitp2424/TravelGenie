@@ -49,7 +49,7 @@ export default function Sidebar() {
         </li>
 
         <li
-          onClick={() => navigate("/plan-trip")}
+          onClick={() => navigate("/trip-dashboard")}
         >
           <FaPlaneDeparture />
           <span>Plan Trip</span>

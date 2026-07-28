@@ -80,7 +80,7 @@ export default function Wishlist() {
 
                                 <button
                                     className="plan-btn"
-                                    onClick={() => navigate("/plan-trip")}
+                                    onClick={() => navigate("/trip-dashboard")}
                                 >
                                     Plan Trip
                                 </button>

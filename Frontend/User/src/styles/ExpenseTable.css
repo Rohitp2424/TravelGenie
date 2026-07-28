@@ -1,0 +1,211 @@
+/* ===================================
+   Expense Table Card
+=================================== */
+
+.expense-table-card{
+
+    margin-top:30px;
+    background:#fff;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+/* ===================================
+   Header
+=================================== */
+
+.expense-table-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+
+}
+
+.expense-table-header h2{
+
+    color:#222;
+
+}
+
+.expense-table-header span{
+
+    color:#777;
+    font-size:15px;
+
+}
+
+/* ===================================
+   Table
+=================================== */
+
+.expense-table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+.expense-table thead{
+
+    background:#F5F7FB;
+
+}
+
+.expense-table th{
+
+    padding:18px;
+    text-align:left;
+    color:#555;
+    font-size:14px;
+    font-weight:600;
+    border-bottom:1px solid #ECECEC;
+
+}
+
+.expense-table td{
+
+    padding:18px;
+    border-bottom:1px solid #F1F1F1;
+    color:#333;
+    vertical-align:middle;
+
+}
+
+.expense-table tbody tr:hover{
+
+    background:#FAFBFF;
+
+}
+
+/* ===================================
+   Description
+=================================== */
+
+.expense-description{
+
+    color:#777;
+    font-size:13px;
+
+}
+
+/* ===================================
+   Category Badge
+=================================== */
+
+.category-badge{
+
+    background:#EEF2FF;
+    color:#4F46E5;
+    padding:7px 14px;
+    border-radius:25px;
+    font-size:13px;
+    font-weight:600;
+
+}
+
+/* ===================================
+   Receipt
+=================================== */
+
+.expense-table a{
+
+    color:#2563EB;
+    font-size:18px;
+
+}
+
+/* ===================================
+   Action Buttons
+=================================== */
+
+.expense-actions{
+
+    display:flex;
+    gap:10px;
+
+}
+
+.edit-btn,
+.delete-btn{
+
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    color:white;
+    transition:.3s;
+
+}
+
+.edit-btn{
+
+    background:#F59E0B;
+
+}
+
+.edit-btn:hover{
+
+    background:#D97706;
+    transform:translateY(-2px);
+
+}
+
+.delete-btn{
+
+    background:#EF4444;
+
+}
+
+.delete-btn:hover{
+
+    background:#DC2626;
+    transform:translateY(-2px);
+
+}
+
+/* ===================================
+   Empty State
+=================================== */
+
+.expense-empty{
+
+    text-align:center;
+    padding:60px 20px;
+    color:#777;
+
+}
+
+.expense-empty h3{
+
+    margin-bottom:12px;
+    color:#333;
+
+}
+
+/* ===================================
+   Responsive
+=================================== */
+
+@media(max-width:900px){
+
+    .expense-table-card{
+
+        overflow-x:auto;
+
+    }
+
+    .expense-table{
+
+        min-width:900px;
+
+    }
+
+}

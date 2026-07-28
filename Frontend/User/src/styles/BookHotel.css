@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+.book-hotel-page{
+    min-height:100vh;
+    background:#F7F5FF;
+    padding:40px;
+}
+
+.book-hotel-page h1{
+    font-size:34px;
+    color:#222;
+    margin-bottom:30px;
+}
+
+/* ===========================
+   Search Box
+=========================== */
+
+.hotel-search-box{
+    display:flex;
+    gap:15px;
+    margin-bottom:40px;
+    flex-wrap:wrap;
+}
+
+.hotel-search-box input{
+    flex:1;
+    min-width:220px;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    background:#fff;
+    font-size:16px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    outline:none;
+}
+
+.hotel-search-box button{
+    padding:16px 28px;
+    border:none;
+    border-radius:14px;
+    background:#7C3AED;
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.hotel-search-box button:hover{
+    background:#6527D4;
+    transform:translateY(-2px);
+}
+
+/* ===========================
+   Hotel Grid
+=========================== */
+
+.hotel-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+    gap:25px;
+}
+
+/* ===========================
+   Hotel Card
+=========================== */
+
+.hotel-card{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.hotel-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 35px rgba(124,58,237,.18);
+}
+
+.hotel-image{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.hotel-content{
+    padding:22px;
+}
+
+.hotel-card h2{
+    color:#222;
+    font-size:24px;
+    margin-bottom:12px;
+}
+
+.hotel-info{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+    color:#555;
+    font-size:15px;
+}
+
+.hotel-stars{
+    color:#F59E0B;
+    font-weight:600;
+}
+
+.hotel-phone{
+    color:#444;
+}
+
+.hotel-website{
+    color:#7C3AED;
+    text-decoration:none;
+    word-break:break-all;
+}
+
+.hotel-website:hover{
+    text-decoration:underline;
+}
+
+/* ===========================
+   Card Footer
+=========================== */
+
+.hotel-footer{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.book-btn{
+    flex:1;
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    background:#7C3AED;
+    color:white;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.book-btn:hover{
+    background:#6527D4;
+}
+
+.book-btn:disabled{
+    background:#B8A6F7;
+    cursor:not-allowed;
+}
+
+/* ===========================
+   Loading
+=========================== */
+
+.loading{
+    text-align:center;
+    font-size:18px;
+    color:#777;
+    margin-top:40px;
+}
+
+/* ===========================
+   Empty State
+=========================== */
+
+.no-hotels{
+    text-align:center;
+    margin-top:60px;
+    color:#777;
+}
+
+.no-hotels h2{
+    margin-bottom:10px;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:768px){
+
+    .book-hotel-page{
+        padding:20px;
+    }
+
+    .hotel-search-box{
+        flex-direction:column;
+    }
+
+    .hotel-search-box button{
+        width:100%;
+    }
+
+    .hotel-footer{
+        flex-direction:column;
+    }
+
+    .book-btn{
+        width:100%;
+    }
+
+}

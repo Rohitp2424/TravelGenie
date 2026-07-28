@@ -10,6 +10,7 @@ import {
   FaPhone,
   FaLock,
   FaEye,
+  FaEyeSlash,
   FaFacebook
 } from "react-icons/fa";
 
@@ -23,21 +24,26 @@ export default function Register() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const [formData, setFormData] = useState({
-    name: "",
+    firstName: "",
+    lastName: "",
     email: "",
     phone: "",
     password: "",
-    confirmPassword: ""
+    confirmPassword: "",
+    termsAccepted: false
   });
 
   const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [name]: type === "checkbox" ? checked : value
     });
   };
 
   const handleRegister = async (e) => {
+
   e.preventDefault();
 
   if (formData.password !== formData.confirmPassword) {
@@ -47,25 +53,57 @@ export default function Register() {
 
   try {
 
-    await registerUser({
-      fullName: formData.name,
+    const response = await registerUser({
+      firstName: formData.firstName,
+      lastName: formData.lastName,
       email: formData.email,
-      phoneNumber: formData.phone,
+      phone: formData.phone,
       password: formData.password,
-      role: "USER"
+      confirmPassword: formData.confirmPassword,
+      termsAccepted: formData.termsAccepted
     });
 
-    alert("Registration Successful!");
+    console.log("Complete Axios Response:", response);
+    console.log("Backend Response:", response.data);
+
+    alert(response.data);
+
     navigate("/login");
 
   } catch (error) {
-    console.log(error.response?.data);
-    console.log(error.response);
-    alert("Registration Failed");
+
+    console.error("Registration Error:", error);
+
+    if (error.response) {
+
+      console.log("Status:", error.response.status);
+      console.log("Backend Response:", error.response.data);
+
+      if (error.response.data?.errors?.length > 0) {
+
+        alert(error.response.data.errors[0].errorMessage);
+
+      } else if (typeof error.response.data === "string") {
+
+        alert(error.response.data);
+
+      } else {
+
+        alert("Registration Failed");
+      }
+
+    } else {
+
+      alert("Unable to connect to server.");
+
+    }
+
   }
+
 };
 
   return (
+
     <div className="register-page">
 
       <div className="register-card">
@@ -82,24 +120,44 @@ export default function Register() {
 
         <form onSubmit={handleRegister}>
 
-          <label>Full Name</label>
+          <label>First Name</label>
 
           <div className="input-box">
+
             <FaUser className="input-icon" />
 
             <input
               type="text"
-              name="name"
-              placeholder="Enter your full name"
-              value={formData.name}
+              name="firstName"
+              placeholder="Enter your first name"
+              value={formData.firstName}
               onChange={handleChange}
               required
             />
+
+          </div>
+
+          <label>Last Name</label>
+
+          <div className="input-box">
+
+            <FaUser className="input-icon" />
+
+            <input
+              type="text"
+              name="lastName"
+              placeholder="Enter your last name"
+              value={formData.lastName}
+              onChange={handleChange}
+              required
+            />
+
           </div>
 
           <label>Email Address</label>
 
           <div className="input-box">
+
             <FaEnvelope className="input-icon" />
 
             <input
@@ -110,11 +168,13 @@ export default function Register() {
               onChange={handleChange}
               required
             />
+
           </div>
 
           <label>Phone Number</label>
 
           <div className="input-box">
+
             <FaPhone className="input-icon" />
 
             <input
@@ -125,11 +185,13 @@ export default function Register() {
               onChange={handleChange}
               required
             />
+
           </div>
 
           <label>Password</label>
 
           <div className="input-box">
+
             <FaLock className="input-icon" />
 
             <input
@@ -141,15 +203,19 @@ export default function Register() {
               required
             />
 
-            <FaEye
+            <span
               className="eye-icon"
               onClick={() => setShowPassword(!showPassword)}
-            />
+            >
+              {showPassword ? <FaEyeSlash /> : <FaEye />}
+            </span>
+
           </div>
 
           <label>Confirm Password</label>
 
           <div className="input-box">
+
             <FaLock className="input-icon" />
 
             <input
@@ -161,17 +227,26 @@ export default function Register() {
               required
             />
 
-            <FaEye
+            <span
               className="eye-icon"
               onClick={() =>
                 setShowConfirmPassword(!showConfirmPassword)
               }
-            />
+            >
+              {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
+            </span>
+
           </div>
 
           <div className="terms">
 
-            <input type="checkbox" required />
+            <input
+              type="checkbox"
+              name="termsAccepted"
+              checked={formData.termsAccepted}
+              onChange={handleChange}
+              required
+            />
 
             <span>
               I agree to the
@@ -182,7 +257,10 @@ export default function Register() {
 
           </div>
 
-          <button type="submit" className="register-btn">
+          <button
+            type="submit"
+            className="register-btn"
+          >
             Register →
           </button>
 
@@ -207,14 +285,18 @@ export default function Register() {
         </div>
 
         <p className="login-text">
+
           Already have an account?{" "}
+
           <Link to="/login">
             Login here
           </Link>
+
         </p>
 
       </div>
 
     </div>
+
   );
 }
