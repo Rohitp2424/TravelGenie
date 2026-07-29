@@ -28,6 +28,8 @@ import TripDetails from "./pages/TripDetails";
 import TripMembers from "./pages/TripMembers";
 import BudgetDashboard from "./pages/BudgetDashboard";
 import BookHotel from "./pages/BookHotel";
+import Reviews from './pages/Reviews';
+import WriteReview from './pages/WriteReview';
 
 function App() {
   return (
@@ -67,6 +69,9 @@ function App() {
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/reviews" element={<Reviews />} /> 
+        <Route path="/write-review" element={<WriteReview />} /> 
       </Routes>
     </BrowserRouter>
   );

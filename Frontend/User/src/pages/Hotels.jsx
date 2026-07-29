@@ -212,6 +212,23 @@ export default function Hotels() {
         return sorted;
     };
 
+    // Navigation handler for Next button
+    const handleNextToBudget = () => {
+        const progress = readTripProgress(currentTripId);
+        
+        // Check if a hotel has been selected
+        if (!progress.selectedHotel && !progress.completedModules?.includes("hotels")) {
+            alert("Please select a hotel before continuing.");
+            return;
+        }
+        
+        // Mark hotels module as completed
+        markTripModule(currentTripId, "hotels");
+        
+        // Navigate to budget page with the tripId
+        navigate(`/budget/${currentTripId}`);
+    };
+
     return (
         <div className="hotels-page">
             {/* Background Decoration */}
@@ -555,20 +572,14 @@ export default function Hotels() {
                     <button
                         className="back-btn"
                         onClick={() => navigate(`/flights/${tripId}`)}
+                        aria-label="Go back to flights page"
                     >
                         <FaArrowLeft /> Back
                     </button>
                     <button
                         className="next-btn"
-                        onClick={() => {
-                            const progress = readTripProgress(currentTripId);
-                            if (!progress.selectedHotel && !progress.completedModules?.includes("hotels")) {
-                                alert("Please select a hotel before continuing.");
-                                return;
-                            }
-                            markTripModule(currentTripId, "hotels");
-                            navigate(`/budget/${currentTripId}`);
-                        }}
+                        onClick={handleNextToBudget}
+                        aria-label="Go to budget page"
                     >
                         Next: Budget <FaArrowRight />
                     </button>

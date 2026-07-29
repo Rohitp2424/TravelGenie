@@ -83,10 +83,10 @@ export default function Sidebar() {
         </li>
 
         <li
-          onClick={() => navigate("/notifications")}
+          onClick={() => navigate("/reviews")}
         >
-          <FaBell />
-          <span>Notifications</span>
+          <FaStar />
+          <span>Reviews</span>
         </li>
 
         <li

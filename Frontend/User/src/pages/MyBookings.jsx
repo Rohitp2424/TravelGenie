@@ -32,7 +32,8 @@ import {
     FaDownload,
     FaStar,
     FaStarHalf,
-    FaRegStar
+    FaRegStar,
+    FaArrowLeft
 } from "react-icons/fa";
 
 import {
@@ -57,6 +58,10 @@ export default function MyBookings() {
     const [messageType, setMessageType] = useState("success");
     const [viewMode, setViewMode] = useState("grid");
     const [expandedBooking, setExpandedBooking] = useState(null);
+
+    // Get the current trip ID
+    const activeTrip = getActiveTrip();
+    const currentTripId = activeTrip?.tripId ?? activeTrip?.id;
 
     useEffect(() => {
         if (location.state?.successMessage) {
@@ -192,6 +197,15 @@ export default function MyBookings() {
         }
     };
 
+    // Handler for Next Budget button
+    const handleNextToBudget = () => {
+        if (!currentTripId) {
+            alert("No active trip found. Please select a trip first.");
+            return;
+        }
+        navigate(`/budget/${currentTripId}`);
+    };
+
     const formatDate = (value) => {
         if (!value) return "—";
         try {
@@ -260,7 +274,11 @@ export default function MyBookings() {
                         </p>
                     </div>
                     <div className="hero-actions">
-                        <button className="primary-btn" onClick={() => navigate("/trips")}>
+                        <button 
+                            className="primary-btn" 
+                            onClick={() => navigate("/trips")}
+                            aria-label="Go back to trips"
+                        >
                             <FaArrowRight /> Back to Trips
                         </button>
                     </div>
@@ -572,6 +590,24 @@ export default function MyBookings() {
                         ))}
                     </div>
                 )}
+
+                {/* Navigation Buttons - ADDED */}
+                <div className="bookings-navigation">
+                    <button
+                        className="back-btn"
+                        onClick={() => navigate(`/hotels/${currentTripId}`)}
+                        aria-label="Go back to hotels page"
+                    >
+                        <FaArrowLeft /> Back
+                    </button>
+                    <button
+                        className="next-btn"
+                        onClick={handleNextToBudget}
+                        aria-label="Go to budget page"
+                    >
+                        Next: Budget <FaArrowRight />
+                    </button>
+                </div>
             </div>
         </div>
     );
