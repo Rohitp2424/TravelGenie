@@ -346,22 +346,6 @@ Flyway automatically creates all required tables.
 
 ---
 
-# 👨‍💻 Developed By
-
-**Chandrika Pise**
-
-Java Full Stack Developer
-
-- Java
-- Spring Boot
-- React
-- MySQL
-- REST APIs
-- Spring Security
-- JWT Authentication
-
----
-
 # ⭐ If you like this project
 
 Give this repository a ⭐ on GitHub.# Travel_Planner_Platform
