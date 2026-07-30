@@ -1,0 +1,44 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: tripvibe-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: tripvibe_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - tripvibe_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: .
+    container_name: tripvibe-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      APP_PROFILE: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: tripvibe_db
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      JWT_SECRET: tripvibe-super-secret-key-tripvibe-super-secret-key-2026
+      MAIL_ENABLED: "false"
+    ports:
+      - "8080:8080"
+    volumes:
+      - tripvibe_uploads:/app/uploads
+
+volumes:
+  tripvibe_mysql_data:
+  tripvibe_uploads:

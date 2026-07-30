@@ -1,0 +1,216 @@
+.admin-sidebar{
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    width:280px;
+
+    height:100vh;
+
+    background:linear-gradient(
+        180deg,
+        #24115d,
+        #5423c8,
+        #b84cff
+    );
+
+    color:white;
+
+    padding:30px 20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    z-index:1000;
+
+    overflow-y:auto;
+
+}
+
+
+
+/* Logo */
+
+.admin-logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding-bottom:25px;
+
+    border-bottom:1px solid rgba(255,255,255,0.2);
+
+}
+
+
+
+.admin-logo-circle{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    background:white;
+
+    color:#7c3aed;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:25px;
+
+}
+
+
+
+.admin-logo h1{
+
+    font-size:23px;
+
+    margin:0;
+
+}
+
+
+
+.admin-logo p{
+
+    margin:5px 0 0;
+
+    font-size:13px;
+
+    color:#ddd;
+
+}
+
+
+
+
+
+/* Menu */
+
+
+.admin-menu{
+
+    margin-top:30px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+
+
+.admin-link{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:14px 16px;
+
+    border-radius:15px;
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:17px;
+
+    transition:0.3s;
+
+}
+
+
+
+.admin-icon{
+
+    font-size:20px;
+
+}
+
+
+
+.admin-link:hover{
+
+    background:rgba(255,255,255,0.15);
+
+}
+
+
+
+.admin-link.active{
+
+    background:rgba(255,255,255,0.25);
+
+}
+
+
+
+
+
+/* Bottom */
+
+
+.admin-bottom img{
+
+    width:170px;
+
+    display:block;
+
+    margin:auto;
+
+}
+
+
+
+.admin-bottom button{
+
+    width:100%;
+
+    margin-top:20px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:white;
+
+    color:#7c3aed;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    cursor:pointer;
+
+}

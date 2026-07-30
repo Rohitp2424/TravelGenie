@@ -43,20 +43,23 @@ API.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response Interceptor
 API.interceptors.response.use(
   (response) => response,
-
   (error) => {
-    if (error.response && error.response.status === 401) {
-      localStorage.removeItem("token");
-      localStorage.removeItem("jwt");
-      localStorage.removeItem("jwtToken");
-      localStorage.removeItem("accessToken");
-      localStorage.removeItem("authToken");
-      localStorage.removeItem("email");
+
+    const url = error.config?.url || "";
+
+    // Ignore login endpoint
+    if (url.includes("/login")) {
+      return Promise.reject(error);
+    }
+
+    if (error.response?.status === 401) {
+
+      localStorage.clear();
 
       alert("Session Expired. Please login again.");
+
       window.location.href = "/login";
     }
 

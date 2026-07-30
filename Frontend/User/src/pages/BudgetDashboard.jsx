@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 
 import ProgressBar from "../components/ProgressBar";
-
 import "../styles/BudgetDashboard.css";
 import BudgetSummaryCards from "../components/BudgetSummaryCards";
 import BudgetProgress from "../components/BudgetProgress";
@@ -57,7 +56,11 @@ import {
     FaClock,
     FaTrendUp,
     FaTrendDown,
-    FaPercent
+    FaPercent,
+    FaTimes,
+    FaChevronDown,
+    FaChevronUp,
+    FaReceipt
 } from "react-icons/fa";
 
 export default function BudgetDashboard() {
@@ -256,6 +259,13 @@ export default function BudgetDashboard() {
         });
         setEditingExpense(true);
         setShowExpenseForm(true);
+        // Scroll to expense form
+        setTimeout(() => {
+            const expenseForm = document.querySelector('.expense-form-wrapper');
+            if (expenseForm) {
+                expenseForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }, 100);
     };
 
     const handleDeleteExpense = async (expenseId) => {
@@ -462,7 +472,6 @@ export default function BudgetDashboard() {
 
     return (
         <div className="budget-dashboard-page">
-            {/* Background Decoration */}
             <div className="budget-bg-decoration">
                 <div className="bg-shape shape-1"></div>
                 <div className="bg-shape shape-2"></div>
@@ -535,65 +544,51 @@ export default function BudgetDashboard() {
                     />
                 </div>
 
+                {/* Budget Form - Always Visible */}
+                <div className="budget-form-wrapper">
+                    <div className="budget-form-card">
+                        <div className="card-header">
+                            <h3>
+                                {editingBudget ? <FaEdit /> : <FaPlusCircle />}
+                                {editingBudget ? "Edit Budget" : "Create Budget"}
+                            </h3>
+                            {budget.budgetId && (
+                                <button 
+                                    className="delete-budget-btn"
+                                    onClick={handleDeleteBudget}
+                                >
+                                    <FaTrash /> Delete
+                                </button>
+                            )}
+                        </div>
+                        <BudgetForm
+                            budget={budget}
+                            handleBudgetChange={handleBudgetChange}
+                            handleBudgetSave={handleBudgetSave}
+                            handleDeleteBudget={handleDeleteBudget}
+                            editingBudget={editingBudget}
+                            isLoading={isLoading}
+                        />
+                    </div>
+                </div>
+
                 {/* Main Content Grid */}
                 <div className="budget-content-grid">
-                    {/* Left Column - Budget Form */}
+                    {/* Left Column - Expense Form */}
                     <div className="budget-left-column">
-                        <div className="budget-form-card">
-                            <div className="card-header">
-                                <h3>
-                                    {editingBudget ? <FaEdit /> : <FaPlusCircle />}
-                                    {editingBudget ? "Edit Budget" : "Create Budget"}
-                                </h3>
-                                {budget.budgetId && (
-                                    <button 
-                                        className="delete-budget-btn"
-                                        onClick={handleDeleteBudget}
-                                    >
-                                        <FaTrash /> Delete
-                                    </button>
-                                )}
-                            </div>
-                            <BudgetForm
-                                budget={budget}
-                                handleBudgetChange={handleBudgetChange}
-                                handleBudgetSave={handleBudgetSave}
-                                handleDeleteBudget={handleDeleteBudget}
-                                editingBudget={editingBudget}
-                                isLoading={isLoading}
-                            />
-                        </div>
-
-                        {/* Expense Form Toggle */}
-                        {budget.budgetId && (
-                            <div className="expense-toggle-card">
-                                <button 
-                                    className="toggle-expense-btn"
-                                    onClick={() => setShowExpenseForm(!showExpenseForm)}
-                                >
-                                    {showExpenseForm ? (
-                                        <>Hide Expense Form</>
-                                    ) : (
-                                        <><FaPlusCircle /> Add Expense</>
-                                    )}
-                                </button>
-                            </div>
-                        )}
-
-                        {/* Expense Form */}
-                        {showExpenseForm && budget.budgetId && (
-                            <div className="expense-form-card">
-                                <div className="card-header">
+                        {/* Expense Form - Always Visible when budget exists */}
+                        {budget.budgetId ? (
+                            <div className="expense-form-wrapper">
+                                <div className="expense-form-header">
                                     <h3>
-                                        {editingExpense ? <FaEdit /> : <FaPlusCircle />}
-                                        {editingExpense ? "Edit Expense" : "Add Expense"}
+                                        <FaReceipt className="header-icon" />
+                                        {editingExpense ? "Edit Expense" : "Add New Expense"}
                                     </h3>
                                     {editingExpense && (
                                         <button 
                                             className="cancel-edit-btn"
                                             onClick={() => {
                                                 setEditingExpense(false);
-                                                setShowExpenseForm(false);
                                                 setExpense({
                                                     expenseId: null,
                                                     tripId: Number(tripId),
@@ -608,17 +603,25 @@ export default function BudgetDashboard() {
                                                 });
                                             }}
                                         >
-                                            Cancel
+                                            <FaTimes /> Cancel
                                         </button>
                                     )}
                                 </div>
-                                <ExpenseForm
-                                    expense={expense}
-                                    handleExpenseChange={handleExpenseChange}
-                                    handleExpenseSave={handleExpenseSave}
-                                    editingExpense={editingExpense}
-                                    isLoading={isLoading}
-                                />
+                                <div className="expense-form-card">
+                                    <ExpenseForm
+                                        expense={expense}
+                                        handleExpenseChange={handleExpenseChange}
+                                        handleExpenseSave={handleExpenseSave}
+                                        editingExpense={editingExpense}
+                                        isLoading={isLoading}
+                                    />
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="expense-placeholder">
+                                <div className="placeholder-icon">💰</div>
+                                <h4>Create a budget first</h4>
+                                <p>Set up your trip budget to start tracking expenses</p>
                             </div>
                         )}
                     </div>
@@ -635,17 +638,32 @@ export default function BudgetDashboard() {
                                     {expenses.length} entries
                                 </span>
                             </div>
-                            <ExpenseTable
-                                expenses={expenses}
-                                handleEditExpense={handleEditExpense}
-                                handleDeleteExpense={handleDeleteExpense}
-                            />
-                            {expenses.length === 0 && (
+                            {expenses.length === 0 ? (
                                 <div className="empty-expenses">
-                                    <div className="empty-icon">💰</div>
-                                    <p>No expenses recorded yet</p>
-                                    <span>Start tracking your trip expenses</span>
+                                    <div className="empty-icon">📊</div>
+                                    <h4>No expenses recorded yet</h4>
+                                    <p>Start tracking your trip expenses</p>
+                                    {budget.budgetId && (
+                                        <button 
+                                            className="add-expense-empty-btn"
+                                            onClick={() => {
+                                                setShowExpenseForm(true);
+                                                document.querySelector('.expense-form-wrapper')?.scrollIntoView({ 
+                                                    behavior: 'smooth', 
+                                                    block: 'center' 
+                                                });
+                                            }}
+                                        >
+                                            <FaPlusCircle /> Add Your First Expense
+                                        </button>
+                                    )}
                                 </div>
+                            ) : (
+                                <ExpenseTable
+                                    expenses={expenses}
+                                    handleEditExpense={handleEditExpense}
+                                    handleDeleteExpense={handleDeleteExpense}
+                                />
                             )}
                         </div>
                     </div>

@@ -31,7 +31,12 @@ import {
     FaCopy,
     FaWhatsapp,
     FaTelegram,
-    FaEnvelope as FaEnvelopeIcon
+    FaEnvelope as FaEnvelopeIcon,
+    FaSpinner,
+    FaUserFriends,
+    FaPaperPlane,
+    FaLink,
+    FaCheck
 } from "react-icons/fa";
 
 export default function TripMembers() {
@@ -47,6 +52,9 @@ export default function TripMembers() {
     });
     const [isLoading, setIsLoading] = useState(false);
     const [copySuccess, setCopySuccess] = useState(false);
+    const [isDeleting, setIsDeleting] = useState(null);
+    const [showShareOptions, setShowShareOptions] = useState(false);
+    const [inviteError, setInviteError] = useState("");
 
     useEffect(() => {
         if (!currentTripId) {
@@ -63,29 +71,47 @@ export default function TripMembers() {
             const memberList = response.data.members || [];
             setMembers(memberList);
         } catch (error) {
-            console.log(error);
+            console.error("Failed to load members:", error);
         }
     };
 
+    const validateEmail = (email) => {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    };
+
     const handleInvite = async () => {
-        if (!inviteData.email.trim()) {
-            alert("Please enter an email address.");
+        const email = inviteData.email.trim();
+        
+        if (!email) {
+            setInviteError("Please enter an email address.");
             return;
         }
 
+        if (!validateEmail(email)) {
+            setInviteError("Please enter a valid email address.");
+            return;
+        }
+
+        setInviteError("");
         setIsLoading(true);
+
         try {
             const request = {
                 tripId: Number(currentTripId),
-                email: inviteData.email
+                email: email
             };
             const response = await inviteMember(request);
             alert(response.data.message);
-            setInviteData({ tripId, email: "" });
+            setInviteData({ ...inviteData, email: "" });
             await loadMembers();
         } catch (error) {
-            console.log(error);
-            alert("Unable to invite member.");
+            console.error(error);
+            if (error.response?.data?.message) {
+                alert(error.response.data.message);
+            } else {
+                alert("Unable to invite member. Please try again.");
+            }
         } finally {
             setIsLoading(false);
         }
@@ -93,17 +119,20 @@ export default function TripMembers() {
 
     const handleDelete = async (memberId) => {
         const confirmDelete = window.confirm(
-            "Are you sure you want to remove this member?"
+            "Are you sure you want to remove this member from the trip?"
         );
         if (!confirmDelete) return;
 
+        setIsDeleting(memberId);
         try {
             const response = await removeMember(memberId);
             alert(response.data.message);
             await loadMembers();
         } catch (error) {
-            console.log(error);
-            alert("Unable to remove member.");
+            console.error(error);
+            alert("Unable to remove member. Please try again.");
+        } finally {
+            setIsDeleting(null);
         }
     };
 
@@ -121,6 +150,22 @@ export default function TripMembers() {
         });
     };
 
+    const shareVia = (platform) => {
+        const link = `${window.location.origin}/join/${currentTripId}`;
+        const text = `Join my trip on Trip Planner!`;
+        
+        const urls = {
+            whatsapp: `https://wa.me/?text=${encodeURIComponent(text + ' ' + link)}`,
+            telegram: `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`,
+            email: `mailto:?subject=${encodeURIComponent('Join my trip!')}&body=${encodeURIComponent(text + '\n\n' + link)}`
+        };
+
+        if (urls[platform]) {
+            window.open(urls[platform], '_blank');
+        }
+        setShowShareOptions(false);
+    };
+
     const getStatusStats = () => {
         const total = members.length;
         const pending = members.filter(m => m.invitationStatus === "PENDING").length;
@@ -133,13 +178,6 @@ export default function TripMembers() {
 
     return (
         <div className="trip-members-page">
-            {/* Background Decoration */}
-            <div className="members-bg-decoration">
-                <div className="bg-shape shape-1"></div>
-                <div className="bg-shape shape-2"></div>
-                <div className="bg-shape shape-3"></div>
-            </div>
-
             <div className="trip-members-container">
                 {/* Progress Section */}
                 <div className="progress-section">
@@ -159,8 +197,8 @@ export default function TripMembers() {
                 {/* Stats Cards */}
                 <div className="stats-grid">
                     <div className="stat-card total">
-                        <div className="stat-icon">
-                            <FaUsers />
+                        <div className="stat-icon-wrapper">
+                            <FaUsers className="stat-icon" />
                         </div>
                         <div className="stat-content">
                             <h2>{stats.total}</h2>
@@ -168,8 +206,8 @@ export default function TripMembers() {
                         </div>
                     </div>
                     <div className="stat-card pending">
-                        <div className="stat-icon">
-                            <FaClock />
+                        <div className="stat-icon-wrapper">
+                            <FaClock className="stat-icon" />
                         </div>
                         <div className="stat-content">
                             <h2>{stats.pending}</h2>
@@ -177,8 +215,8 @@ export default function TripMembers() {
                         </div>
                     </div>
                     <div className="stat-card accepted">
-                        <div className="stat-icon">
-                            <FaCheckCircle />
+                        <div className="stat-icon-wrapper">
+                            <FaCheckCircle className="stat-icon" />
                         </div>
                         <div className="stat-content">
                             <h2>{stats.accepted}</h2>
@@ -186,8 +224,8 @@ export default function TripMembers() {
                         </div>
                     </div>
                     <div className="stat-card owners">
-                        <div className="stat-icon">
-                            <FaCrown />
+                        <div className="stat-icon-wrapper">
+                            <FaCrown className="stat-icon" />
                         </div>
                         <div className="stat-content">
                             <h2>{stats.owners}</h2>
@@ -202,42 +240,52 @@ export default function TripMembers() {
                         {/* Invite Card */}
                         <div className="invite-card">
                             <div className="invite-header">
-                                <h3>
-                                    <FaUserPlus className="header-icon" />
-                                    Invite Members
-                                </h3>
-                                <span className="invite-subtitle">Send invitations via email</span>
-                            </div>
-                            <div className="invite-form">
-                                <div className="input-wrapper">
-                                    <FaEnvelope className="input-icon" />
-                                    <input
-                                        type="email"
-                                        placeholder="Enter email address"
-                                        value={inviteData.email}
-                                        onChange={(e) =>
-                                            setInviteData({
-                                                ...inviteData,
-                                                email: e.target.value
-                                            })
-                                        }
-                                        onKeyPress={handleKeyPress}
-                                    />
+                                <div>
+                                    <h3>
+                                        <FaUserPlus className="header-icon" />
+                                        Invite Members
+                                    </h3>
+                                    <span className="invite-subtitle">Send invitations via email</span>
                                 </div>
-                                <button 
-                                    onClick={handleInvite} 
-                                    disabled={isLoading}
-                                    className="invite-btn"
-                                >
-                                    {isLoading ? (
-                                        <span className="loading-spinner-small"></span>
-                                    ) : (
-                                        <>
-                                            <FaUserPlus />
-                                            Invite
-                                        </>
-                                    )}
-                                </button>
+                            </div>
+
+                            <div className="invite-form">
+                                <div className="input-group">
+                                    <div className="input-wrapper">
+                                        <FaEnvelope className="input-icon" />
+                                        <input
+                                            type="email"
+                                            placeholder="Enter email address"
+                                            value={inviteData.email}
+                                            onChange={(e) => {
+                                                setInviteData({
+                                                    ...inviteData,
+                                                    email: e.target.value
+                                                });
+                                                setInviteError("");
+                                            }}
+                                            onKeyPress={handleKeyPress}
+                                            className={inviteError ? "error" : ""}
+                                        />
+                                        {inviteError && (
+                                            <div className="input-error">{inviteError}</div>
+                                        )}
+                                    </div>
+                                    <button 
+                                        onClick={handleInvite} 
+                                        disabled={isLoading}
+                                        className="invite-btn"
+                                    >
+                                        {isLoading ? (
+                                            <FaSpinner className="spinner" />
+                                        ) : (
+                                            <>
+                                                <FaPaperPlane />
+                                                Send Invite
+                                            </>
+                                        )}
+                                    </button>
+                                </div>
                             </div>
 
                             <div className="share-divider">
@@ -246,28 +294,55 @@ export default function TripMembers() {
 
                             <div className="share-link-container">
                                 <div className="share-link">
+                                    <FaLink className="link-icon" />
                                     <span className="link-text">
                                         {`${window.location.origin}/join/${currentTripId}`}
                                     </span>
                                     <button 
-                                        className="copy-btn"
+                                        className={`copy-btn ${copySuccess ? 'copied' : ''}`}
                                         onClick={handleCopyLink}
                                     >
-                                        {copySuccess ? <FaCheckCircle /> : <FaCopy />}
-                                        {copySuccess ? 'Copied!' : 'Copy'}
+                                        {copySuccess ? (
+                                            <>
+                                                <FaCheck className="check-icon" />
+                                                Copied!
+                                            </>
+                                        ) : (
+                                            <>
+                                                <FaCopy />
+                                                Copy
+                                            </>
+                                        )}
                                     </button>
                                 </div>
+
                                 <div className="share-platforms">
-                                    <button className="platform-btn whatsapp">
+                                    <button 
+                                        className="platform-btn whatsapp"
+                                        onClick={() => shareVia('whatsapp')}
+                                        title="Share on WhatsApp"
+                                    >
                                         <FaWhatsapp />
                                     </button>
-                                    <button className="platform-btn telegram">
+                                    <button 
+                                        className="platform-btn telegram"
+                                        onClick={() => shareVia('telegram')}
+                                        title="Share on Telegram"
+                                    >
                                         <FaTelegram />
                                     </button>
-                                    <button className="platform-btn email">
+                                    <button 
+                                        className="platform-btn email"
+                                        onClick={() => shareVia('email')}
+                                        title="Share via Email"
+                                    >
                                         <FaEnvelopeIcon />
                                     </button>
-                                    <button className="platform-btn more">
+                                    <button 
+                                        className="platform-btn more"
+                                        onClick={() => setShowShareOptions(!showShareOptions)}
+                                        title="More options"
+                                    >
                                         <FaShareAlt />
                                     </button>
                                 </div>
@@ -278,7 +353,7 @@ export default function TripMembers() {
                         <div className="members-card">
                             <div className="members-header">
                                 <h3>
-                                    <FaUserCircle className="header-icon" />
+                                    <FaUserFriends className="header-icon" />
                                     Team Members
                                 </h3>
                                 <span className="member-count">{members.length} members</span>
@@ -288,7 +363,7 @@ export default function TripMembers() {
                                 <div className="empty-state">
                                     <div className="empty-icon">👥</div>
                                     <h3>No Members Yet</h3>
-                                    <p>Invite your friends to collaborate on this trip.</p>
+                                    <p>Start inviting your friends to collaborate on this trip.</p>
                                 </div>
                             ) : (
                                 <div className="members-list">
@@ -298,10 +373,14 @@ export default function TripMembers() {
                                             className={`member-item ${member.invitationStatus === "ACCEPTED" ? 'accepted' : 'pending'}`}
                                         >
                                             <div className="member-avatar-wrapper">
-                                                <div className="member-avatar">
+                                                <div className="member-avatar" style={{
+                                                    background: member.invitationStatus === "ACCEPTED" 
+                                                        ? '#4CAF50' 
+                                                        : '#FFA726'
+                                                }}>
                                                     {member.firstName
                                                         ? member.firstName.charAt(0).toUpperCase()
-                                                        : "U"}
+                                                        : member.email.charAt(0).toUpperCase()}
                                                 </div>
                                                 {member.invitationStatus === "ACCEPTED" && (
                                                     <div className="status-dot online"></div>
@@ -309,12 +388,14 @@ export default function TripMembers() {
                                             </div>
 
                                             <div className="member-info">
-                                                <h4>
-                                                    {member.firstName} {member.lastName}
-                                                    {member.role === "OWNER" && (
-                                                        <FaCrown className="owner-badge" />
-                                                    )}
-                                                </h4>
+                                                <div className="member-name">
+                                                    <h4>
+                                                        {member.firstName} {member.lastName}
+                                                        {member.role === "OWNER" && (
+                                                            <FaCrown className="owner-badge" />
+                                                        )}
+                                                    </h4>
+                                                </div>
                                                 <p className="member-email">{member.email}</p>
                                             </div>
 
@@ -339,9 +420,14 @@ export default function TripMembers() {
                                                 <button
                                                     className="remove-btn"
                                                     onClick={() => handleDelete(member.memberId)}
+                                                    disabled={isDeleting === member.memberId}
                                                     title="Remove member"
                                                 >
-                                                    <FaTrash />
+                                                    {isDeleting === member.memberId ? (
+                                                        <FaSpinner className="spinner" />
+                                                    ) : (
+                                                        <FaTrash />
+                                                    )}
                                                 </button>
                                             )}
                                         </div>
@@ -367,14 +453,14 @@ export default function TripMembers() {
                                     </div>
                                 </li>
                                 <li>
-                                    <span className="tip-icon">📋</span>
+                                    <span className="tip-icon">💰</span>
                                     <div>
                                         <strong>Share Expenses</strong>
                                         <p>Split costs and track spending easily</p>
                                     </div>
                                 </li>
                                 <li>
-                                    <span className="tip-icon">🗓️</span>
+                                    <span className="tip-icon">📅</span>
                                     <div>
                                         <strong>Sync Schedules</strong>
                                         <p>Coordinate availability and activities</p>
