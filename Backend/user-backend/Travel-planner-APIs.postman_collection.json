@@ -1,0 +1,1325 @@
+{
+  "info": {
+    "_postman_id": "699d4645-8332-4db0-8f7f-7b56f13af9da",
+    "name": "Travel-planner-APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48604723",
+    "_collection_link": "https://go.postman.co/collection/48604723-699d4645-8332-4db0-8f7f-7b56f13af9da?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "register",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "fa595b82-977f-4063-b655-e0303906ff06",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "user",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstName\":\"nivya\",\r\n  \"lastName\":\"matthiv\",\r\n  \"email\":\"nivya@gmail.com\",\r\n  \"phone\":\"9860043878\",\r\n  \"password\":\"Password@444\",\r\n  \"confirmPassword\":\"Password@444\",\r\n  \"termsAccepted\":\"true\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n     \"email\":\"divya@gmail.com\",\r\n     \"password\": \"Password@333\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Trips",
+      "item": [
+        {
+          "name": "tripById",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQxOTk3NzgsImV4cCI6MTc4NDIwMzM3OH0.7H_DubJSdq3YYz0DWVW66XB_9ojk0W0HmAf1LfoLz0h4zSO8tPB-_KnXQgDs5YWMNRw5iRvuHNJWKARVEN_G3g",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"tripName\": \"Mumbai Trip\",\r\n  \"description\": \"Vacation\",\r\n  \"source\": \"Bangalore\",\r\n  \"destination\": \"Mumbai\",\r\n  \"startDate\": \"2026-08-01\",\r\n  \"endDate\": \"2026-08-05\",\r\n  \"budget\": 15000,\r\n  \"visibility\": \"PRIVATE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/trips/8",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "trips",
+                "8"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateTrip",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQyMDA5MTMsImV4cCI6MTc4NDIwNDUxM30.W-ro8yaQSwlgH253GMeuD2kb5UYIHNlR0FfiLVqxTaNrpTylIU0dNDFeRBWhPj1tNjEFCGsU7yCCgZjM5OryOQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"tripName\": \"Manali Family Vacation\",\r\n    \"description\": \"Updated trip for family vacation\",\r\n    \"source\": \"Bangalore\",\r\n    \"destination\": \"Manali\",\r\n    \"startDate\": \"2026-09-10\",\r\n    \"endDate\": \"2026-09-20\",\r\n    \"budget\": 50000,\r\n    \"visibility\": \"PUBLIC\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/trips/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "trips",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteTrip",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQ0NDE5NTEsImV4cCI6MTc4NDQ0NTU1MX0.W7Fdr-IvXwzuG3Jd2ZRIx0NjB-rQDqwelTbqw4EAt-l4x4tDv1rVA5bMwxhK-zgMxtl3U27xIS5x_zIgbrM73A",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/expenses/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "expenses",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllTrips",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQ1MzE2NDksImV4cCI6MTc4NDUzNTI0OX0.RUiCSLmPGx1RwuLE_un87Z_fLqqsy9P3HJClEvtVPmmvfTt1aPHlqNjDEwUsfpEav0FuyjWPFLDulJefwdt1Zw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/trips",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "trips"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "createTrip",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJuaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQyOTgxMzEsImV4cCI6MTc4NDMwMTczMX0.9PepZ8mbJqCLYaojQpPMd_7J55Ic5wINGupVmVk5dlfOT4LNsIFQCLnXhMd8_7QmdfpLXSmVRW6PH9JpV3l9YQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"tripName\": \"Dubai Trip\",\r\n  \"description\": \"Vacation\",\r\n  \"source\": \"Bangalore\",\r\n  \"destination\": \"Dubai\",\r\n  \"startDate\": \"2026-09-09\",\r\n  \"endDate\": \"2026-08-07\",\r\n  \"budget\": 40000,\r\n  \"visibility\": \"PRIVATE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/trip",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "trip"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "search",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQxOTgyMjYsImV4cCI6MTc4NDIwMTgyNn0.HK0r6THYNp4NXM3RXyDo0BIIsTHQ8uk7xpxuuA45XSZInxSCRP0jLI4XqT8d6Fa5_d5iTeaLxFKz0fHy5uVHbQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/trips/search?keyword=Vacation",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "trips",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "keyword",
+                  "value": "Vacation"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Budgets",
+      "item": [
+        {
+          "name": "createBudget",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQ0NDE5NTEsImV4cCI6MTc4NDQ0NTU1MX0.W7Fdr-IvXwzuG3Jd2ZRIx0NjB-rQDqwelTbqw4EAt-l4x4tDv1rVA5bMwxhK-zgMxtl3U27xIS5x_zIgbrM73A",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"tripId\": 4,\r\n    \"totalBudget\": 50000,\r\n    \"currency\": \"INR\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/budgets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "budgets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateBudget",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQzODA5OTcsImV4cCI6MTc4NDM4NDU5N30.MhQQ_azCkGpP4uFRWnAxM3c5_wT8NkMd8m23YO_BtuDGvRcP9CQuGsWlmVc2MxKJPk4MduqpTOLt-xmlP0wjVA",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"totalBudget\": 70000,\r\n    \"currency\": \"INR\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/budgets/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "budgets",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getBudgets",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQ0NDE5NTEsImV4cCI6MTc4NDQ0NTU1MX0.W7Fdr-IvXwzuG3Jd2ZRIx0NjB-rQDqwelTbqw4EAt-l4x4tDv1rVA5bMwxhK-zgMxtl3U27xIS5x_zIgbrM73A",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/budgets/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "budgets",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteBudget",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQzODE5MjEsImV4cCI6MTc4NDM4NTUyMX0.O-A1FDSgRQKqpmu8zw0OHAESAiUK7VXR5i0pUjpaw87VKHP6WBX6u_2Rf3pi2j3R9nW16xaKbYHpeIv8Ea-TpQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/budgets/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "budgets",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Expenses",
+      "item": [
+        {
+          "name": "createExpenses",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQ0NDE5NTEsImV4cCI6MTc4NDQ0NTU1MX0.W7Fdr-IvXwzuG3Jd2ZRIx0NjB-rQDqwelTbqw4EAt-l4x4tDv1rVA5bMwxhK-zgMxtl3U27xIS5x_zIgbrM73A",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"tripId\": 4,\r\n    \"budgetId\": 3,\r\n    \"title\": \"Hotel Booking\",\r\n    \"description\": \"Booked hotel for 2 nights\",\r\n    \"amount\": 4500,\r\n    \"category\": \"HOTEL\",\r\n    \"expenseDate\": \"2026-07-18\",\r\n    \"paidBy\": 9,\r\n    \"receiptUrl\": \"https://example.com/receipt.pdf\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/expenses",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "expenses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getExpenseById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQ0MzM5OTEsImV4cCI6MTc4NDQzNzU5MX0.HzSZ6hgQBvkzZNi80k5wYeuthsoUzmj-nMT1Yn0DZifBDuYmHOb0qTC_MG2FavbAC00OB6e9cIH97mRab0JtJw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/expenses/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "expenses",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateExpense",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQ0Mzk4MDksImV4cCI6MTc4NDQ0MzQwOX0.Nou_AGqGJ_V__iTrLxeMQlUcu3XEDgAbheYv0YTpXZS8LU9Vt35zHl_wddH0JC8BcH7TabrMuJan4EJ2YCY96Q",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Hotel Booking Updated\",\r\n    \"description\": \"Stayed for 3 nights instead of 2\",\r\n    \"amount\": 5500.00,\r\n    \"category\": \"HOTEL\",\r\n    \"expenseDate\": \"2026-07-18\",\r\n    \"paidBy\": 9,\r\n    \"receiptUrl\": \"https://example.com/updated-hotel-receipt.pdf\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/expenses/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "expenses",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteExpense",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQ0NDE5NTEsImV4cCI6MTc4NDQ0NTU1MX0.W7Fdr-IvXwzuG3Jd2ZRIx0NjB-rQDqwelTbqw4EAt-l4x4tDv1rVA5bMwxhK-zgMxtl3U27xIS5x_zIgbrM73A",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/expenses/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "expenses",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllExpenses",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQ0NDE5NTEsImV4cCI6MTc4NDQ0NTU1MX0.W7Fdr-IvXwzuG3Jd2ZRIx0NjB-rQDqwelTbqw4EAt-l4x4tDv1rVA5bMwxhK-zgMxtl3U27xIS5x_zIgbrM73A",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/expenses/trip/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "expenses",
+                "trip",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Itinerary",
+      "item": [
+        {
+          "name": "createIternary",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQyNjU1NTQsImV4cCI6MTc4NDI2OTE1NH0.VKnQgcmptE3Ubzes4KNZMNfF91VgBs6HlgreJD7uqWpR1NoeDQtDuz3qNrNy2pqIZ86d-QSL7Aip7D7Zk-TzNg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"tripId\": 2,\r\n    \"dayNumber\": 1,\r\n    \"title\": \"Travel to Manali\",\r\n    \"description\": \"Reach hotel and check in\",\r\n    \"location\": \"Manali\",\r\n    \"startTime\": \"2026-09-10T09:00:00\",\r\n    \"endTime\": \"2026-09-10T12:00:00\",\r\n    \"estimatedCost\": 1500\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/itinerary",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "itinerary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllIternaries",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQyNjg4MjAsImV4cCI6MTc4NDI3MjQyMH0.GDwpSYccaLJrZvjgUEo1efzm1-1048Nxe2yqS3dlxJBsojFaQVGSiz5sPEqt_qrrrVr5t4JsGiaDVqQ2EhIdcA",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/trip/2/itineraries",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "trip",
+                "2",
+                "itineraries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getIternaryById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQyNjc4NTMsImV4cCI6MTc4NDI3MTQ1M30.u6AQqY2zg7InFBnTMgjdnd04KsjOjLdVlKj1hJ7shjmDhEdyaTkSBsRqpokXJ4lsv9ttEeoNKS8SBwQE2-7FCA",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/itinerary/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "itinerary",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateIternary",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQyNjkxNjgsImV4cCI6MTc4NDI3Mjc2OH0.EISuFrVNdo8L-Pp48EOgibHAUEKXR7zV0gI56zzrmMEe5ojqgy-LCPTZLHhk216r9L2oBK8bdd1eh8R_VfGmlA",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"dayNumber\": 2,\r\n    \"title\": \"Rohtang Pass Visit\",\r\n    \"description\": \"Full day sightseeing\",\r\n    \"location\": \"Rohtang Pass\",\r\n    \"startTime\": \"2026-09-11T08:00:00\",\r\n    \"endTime\": \"2026-09-11T18:00:00\",\r\n    \"estimatedCost\": 2500\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/itinerary/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "itinerary",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteIternary",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQyNzAyMzYsImV4cCI6MTc4NDI3MzgzNn0.YqgG6CSSqeH7st6KOqA6QW0jpBvhH0BN60OMjh8iET1Jg3Ak73qFJhaO_kyEjSJRO7PgDfgVJLdcKqv_e2QGlQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/itinerary/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "itinerary",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Trip members",
+      "item": [
+        {
+          "name": "inviteMember",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQyOTk4NjMsImV4cCI6MTc4NDMwMzQ2M30.y5sShm0wpY-5YwkP6ykVx8eHBKA5YJtZU-96XXXKPik_BoBj_BbTyx1h7jxRMM6ysFx3W-O4AibUnFVHtFaXsg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"tripId\": 4,\r\n    \"email\": \"nivya@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/trip-members/invite",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "trip-members",
+                "invite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllTripMembers",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQzMDI0NjAsImV4cCI6MTc4NDMwNjA2MH0.NvEK0b_iXj4pFPEUPb_efRtfttwDUFKJGvVdHqbmPM9vUD2YeiNw4-ZEZrJJyZ-Nwu94JK3WGaWcgC2AD3hrBw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/trip-members/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "trip-members",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "acceptInvitation",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJuaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQyOTcxMzMsImV4cCI6MTc4NDMwMDczM30.xhThDQBrM8cIssFCBoO2F6VdlP7L0osBgDoQg0CjYmgFF2cid7hIDBGBbW5paNrlRLh9Pjt6MJZGB9ZBVCYyfg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"memberId\": 1,\r\n    \"message\": \"Invitation accepted successfully\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/trip-members/1/accept",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "trip-members",
+                "1",
+                "accept"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "rejectInvitation",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJuaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQzMDI4NTUsImV4cCI6MTc4NDMwNjQ1NX0.ujnjyqS7lj_9QykZy8LGhOPiO96hCchXgeuu7hlcymLw13bb5jUrB2-_wgK3Chj50bjZYXEZ044eDd4REfBHKw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"memberId\": 3,\r\n    \"message\": \"Invitation rejected successfully\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/trip-members/3/reject",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "trip-members",
+                "3",
+                "reject"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteTripMember",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQzMDc3ODIsImV4cCI6MTc4NDMxMTM4Mn0.cyWPhej0qIIgKgzGe-H1YeW_WxchUxuEMpyFKHJVr0t3l5y8YfHrYAHA5gvdjZPwnuNyLDgFXULtPJqEP6J4cg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/trip-members/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "trip-members",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "createBooking",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQ1MzM1MzMsImV4cCI6MTc4NDUzNzEzM30.NjkKqxcX3dNkiGyXfryUi5TaqShgvbdWRC_R9OOunJX1otPOMFcB0i6KUwFGc08EbNXU8sWoBrftmE3qYc3QcQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"tripId\": 2,\r\n    \"bookingType\": \"HOTEL\",\r\n    \"title\": \"Taj Resort Goa\",\r\n    \"providerName\": \"Booking.com\",\r\n    \"bookingReference\": \"HOTEL12345\",\r\n    \"bookingDate\": \"2026-08-01\",\r\n    \"startDate\": \"2026-08-15\",\r\n    \"endDate\": \"2026-08-18\",\r\n    \"amount\": 15000,\r\n    \"currency\": \"INR\",\r\n    \"status\": \"CONFIRMED\",\r\n    \"notes\": \"Sea facing room\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/bookings",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "bookings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getBookingById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkaXZ5YUBnbWFpbC5jb20iLCJpYXQiOjE3ODQ1MzQxNjAsImV4cCI6MTc4NDUzNzc2MH0.ALu0qRdLipan1tz7vu8plONgOAua0Jc65DOagFC3dtoW9PfKbaPo54NxBHUiD4PfBFXmvEiY_yzFqc2BvacHIQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/user/v1/bookings/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "user",
+                "v1",
+                "bookings",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllBookings",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "updateBookings",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "deleteBookings",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Profiles",
+      "item": [
+        {
+          "name": "getProfile",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "updateProfile",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "changePassword",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "external_apis",
+      "item": [
+        {
+          "name": "weather",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "currency",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "hotels",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "hotelBooking",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "getCode",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "searchHotel",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "flight",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "notification_apis",
+      "item": [
+        {
+          "name": "createNotification",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "getNotifications",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "unreadNotification",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "readNotification",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "summaryNotification",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "deleteNotification",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
